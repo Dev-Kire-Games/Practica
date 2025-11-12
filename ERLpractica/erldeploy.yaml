@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: erldeploy
+  labels:
+    app: erl
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: erl
+  template:
+    metadata:
+      labels:
+        app: erl
+    spec:
+      containers:
+      - name: erl-container
+        image: erlimage:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
